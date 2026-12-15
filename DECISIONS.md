@@ -4,3 +4,4 @@
 
 - **wm_ui is a separate package:** Keeps shared UI components reusable and independent of app features.
 - **Poppins has no tabular figures:** Use fixed-width digit spacing to align financial figures while retaining Poppins.
+- **Teal is the primary colour:** Chosen to communicate authenticity, trust and reliability, reassuring users that their money is in safe hands.
