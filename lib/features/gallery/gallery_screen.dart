@@ -11,6 +11,16 @@ class GalleryScreen extends StatefulWidget {
 class _GalleryScreenState extends State<GalleryScreen> {
   // null = follow the system theme
   bool? _darkOverride;
+  String _document = 'passport';
+  final _code = TextEditingController(text: '481');
+  final _wrongCode = TextEditingController(text: '000000');
+
+  @override
+  void dispose() {
+    _code.dispose();
+    _wrongCode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +44,14 @@ class _GalleryScreenState extends State<GalleryScreen> {
               _amounts(),
               _buttons(),
               _chips(),
+              _walletButtons(),
+              _cards(),
+              _listRows(),
+              _segmentedControl(),
+              _codeInputs(),
+              _stepIndicators(),
+              _cameraFrames(),
+              _skeletons(),
             ],
           ),
         ),
@@ -93,6 +111,131 @@ class _GalleryScreenState extends State<GalleryScreen> {
             WmStatusChip.cancelled(),
           ],
         ),
+      ],
+    );
+  }
+
+  Widget _walletButtons() {
+    return _Section(
+      title: 'Wallet buttons',
+      children: [
+        for (final platform in WmWalletPlatform.values)
+          WmWalletButton(platform: platform, onPressed: () {}),
+        const WmWalletButton(
+          platform: WmWalletPlatform.google,
+          onPressed: null,
+        ),
+      ],
+    );
+  }
+
+  Widget _cards() {
+    return _Section(
+      title: 'Cards',
+      children: [
+        const WmCardFace(
+          brand: 'wiremit',
+          network: 'VISA',
+          number: '•••• •••• •••• 4417',
+          numberSemantics: 'Card ending 4417',
+          holder: 'RUDO MOYO',
+          expiry: '08/29',
+        ),
+        WmCardTile(
+          name: 'Wiremit Visa',
+          lastFour: '4417',
+          status: const WmStatusChip('Not in wallet'),
+          onTap: () {},
+        ),
+        const WmCardTile(
+          name: 'Wiremit Visa',
+          lastFour: '4417',
+          detail: 'Expires 08/29',
+        ),
+      ],
+    );
+  }
+
+  Widget _listRows() {
+    return _Section(
+      title: 'List rows',
+      children: [
+        WmListRow(
+          title: 'Tariro M.',
+          subtitle: 'Today, 08:12',
+          leading: const Icon(Icons.north_east),
+          trailing: const WmStatusChip.pending(),
+          onTap: () {},
+        ),
+        const WmListRow(title: 'Title only'),
+      ],
+    );
+  }
+
+  Widget _segmentedControl() {
+    return _Section(
+      title: 'Segmented control',
+      children: [
+        WmSegmentedControl<String>(
+          segments: const {
+            'passport': 'Passport',
+            'id': 'National ID',
+            'licence': 'Licence',
+          },
+          selected: _document,
+          onChanged: (value) => setState(() => _document = value),
+        ),
+      ],
+    );
+  }
+
+  Widget _codeInputs() {
+    return _Section(
+      title: 'Code input',
+      children: [
+        WmCodeInput(controller: _code, label: '6-digit code'),
+        WmCodeInput(
+          controller: _wrongCode,
+          label: '6-digit code',
+          errorText: 'That code is not right. 2 tries left.',
+        ),
+      ],
+    );
+  }
+
+  Widget _stepIndicators() {
+    return const _Section(
+      title: 'Step indicator',
+      children: [
+        WmStepIndicator(current: 1, total: 3, label: 'Identity document'),
+        WmStepIndicator(current: 3, total: 3, label: 'Review'),
+      ],
+    );
+  }
+
+  Widget _cameraFrames() {
+    return const _Section(
+      title: 'Camera frames',
+      children: [
+        WmCameraFrame(
+          shape: WmFrameShape.document,
+          semanticLabel: 'Document camera preview',
+        ),
+        WmCameraFrame(
+          shape: WmFrameShape.oval,
+          semanticLabel: 'Front camera preview',
+          progress: 0.6,
+        ),
+      ],
+    );
+  }
+
+  Widget _skeletons() {
+    return const _Section(
+      title: 'Loading',
+      children: [
+        WmSkeleton(height: 96, radius: WmRadius.card),
+        WmSkeleton(height: 20),
       ],
     );
   }
