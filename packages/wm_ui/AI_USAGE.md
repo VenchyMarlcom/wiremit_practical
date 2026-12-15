@@ -1,0 +1,14 @@
+# AI usage
+
+## Claude (Anthropic)
+
+### 2026-12-15: Project setup
+
+- **Planning:** interpreted the brief with me and broke it into steps.
+- **Setup:** supplied the setup commands, font registration and CI workflow.
+- **Debugging:** helped with font loading and emulator storage.
+- **Docs:** suggested wording for the decision log and drafted this file.
+
+**What I did:** ran and checked each step, tested the Poppins digits on the emulator, and wrote the decision log entries.
+
+**What I changed:** nothing significant in the setup code so far.

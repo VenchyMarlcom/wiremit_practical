@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Get app packages
+        run: flutter pub get
+      - name: Get wm_ui packages
+        run: flutter pub get
+        working-directory: packages/wm_ui
+      - name: Analyze
+        run: flutter analyze
+      - name: Test app
+        run: flutter test
+      - name: Test wm_ui
+        run: flutter test
+        working-directory: packages/wm_ui
