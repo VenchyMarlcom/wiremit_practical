@@ -12,3 +12,9 @@
 **What I did:** ran and checked each step, tested the Poppins digits on the emulator, and wrote the decision log entries.
 
 **What I changed:** nothing significant in the setup code so far.
+
+### 2026-12-15: Tokens and components
+
+- Claude supplied the palette values.
+- Claude reviewed the button, amount, status chip and gallery.
+- Claude created the testes on my behalf.
