@@ -21,7 +21,7 @@ class WmAmount extends StatelessWidget {
   final bool hidden;
 
   static const _digits = '0123456789';
-  static final _digitWidths = <String, double>{};
+  static final _cache = <String, Map<String, double>>{};
 
   static Map<String, double> _getDigitWidths(TextStyle style) {
     final fontStyle = style.copyWith(
@@ -30,9 +30,8 @@ class WmAmount extends StatelessWidget {
 
     final key = '${fontStyle.fontFamily}_${fontStyle.fontWeight}';
 
-    if (_digitWidths.containsKey(key)) {
-      return _digitWidths;
-    }
+    final cached = _cache[key];
+    if (cached != null) return cached;
 
     const size = 1000.0;
     final widths = <String, double>{};
@@ -50,8 +49,7 @@ class WmAmount extends StatelessWidget {
       painter.dispose();
     }
 
-    _digitWidths.addAll(widths);
-    return _digitWidths;
+    return _cache[key] = widths;
   }
 
   @override
