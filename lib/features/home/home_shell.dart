@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../activity/activity_screen.dart';
+import '../card/card_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../profile/profile_screen.dart';
 
-/// The bottom tabs. The Cards tab arrives with the wallet flow.
+/// The bottom tabs.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -13,7 +14,8 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  static const _activityTab = 1;
+  static const _cardsTab = 1;
+  static const _activityTab = 2;
 
   int _tab = 0;
 
@@ -26,7 +28,11 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _tab,
         children: [
-          DashboardScreen(onSeeAllActivity: () => _open(_activityTab)),
+          DashboardScreen(
+            onManageCard: () => _open(_cardsTab),
+            onSeeAllActivity: () => _open(_activityTab),
+          ),
+          const CardScreen(),
           const ActivityScreen(),
           const ProfileScreen(),
         ],
@@ -36,6 +42,10 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: _open,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(
+            icon: Icon(Icons.credit_card_outlined),
+            label: 'Cards',
+          ),
           NavigationDestination(
             icon: Icon(Icons.receipt_long_outlined),
             label: 'Activity',

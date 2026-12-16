@@ -39,6 +39,7 @@ dependencies:
     path: packages/wm_ui
   provider: ^6.1.6
   flutter_secure_storage: ^11.2.0
+  local_auth: ^3.0.4
 
 dev_dependencies:
   flutter_test:

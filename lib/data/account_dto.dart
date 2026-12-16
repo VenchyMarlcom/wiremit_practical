@@ -40,6 +40,7 @@ class AccountDto {
       card: PaymentCard(
         name: card['name'] as String,
         network: card['network'] as String,
+        number: card['number'] as String,
         lastFour: card['lastFour'] as String,
         expiry: card['expiry'] as String,
       ),

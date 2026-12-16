@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import 'core/device_auth.dart';
 import 'core/settings_store.dart';
 import 'data/mock_account_repository.dart';
 import 'domain/account_repository.dart';
@@ -18,12 +19,18 @@ Future<void> main() async {
 }
 
 class App extends StatelessWidget {
-  const App({super.key, required this.settings, this.repository});
+  const App({
+    super.key,
+    required this.settings,
+    this.repository,
+    this.deviceAuth = const LocalDeviceAuth(),
+  });
 
   final AppSettings settings;
 
   /// Tests pass their own. The app uses the mock.
   final AccountRepository? repository;
+  final DeviceAuth deviceAuth;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +38,7 @@ class App extends StatelessWidget {
       providers: [
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider(create: (_) => DebugOptions()),
+        Provider<DeviceAuth>.value(value: deviceAuth),
         ChangeNotifierProvider(
           create: (context) {
             final debug = context.read<DebugOptions>();

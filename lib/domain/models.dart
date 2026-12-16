@@ -23,12 +23,16 @@ class PaymentCard {
   const PaymentCard({
     required this.name,
     required this.network,
+    required this.number,
     required this.lastFour,
     required this.expiry,
   });
 
   final String name;
   final String network;
+
+  /// A made-up number. Only shown after the device confirms the customer.
+  final String number;
   final String lastFour;
   final String expiry;
 }

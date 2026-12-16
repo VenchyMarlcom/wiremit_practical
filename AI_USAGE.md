@@ -23,3 +23,12 @@
 ### 2026-12-16: Dashboard
 
 - Claude generated the code for mock data.
+- Claude generated the formatters code.
+
+### 2026-12-16: Wallet flow
+
+- Claude generated the wallet flow code and i reviewed and approved
+- Claude generated the test code
+
+
+

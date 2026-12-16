@@ -4,12 +4,14 @@ import '../tokens/wm_dimensions.dart';
 import '../tokens/wm_text.dart';
 
 enum WmWalletPlatform {
-  apple('Add to Apple Wallet'),
-  google('Add to Google Wallet');
+  apple('Apple Wallet'),
+  google('Google Wallet');
 
-  final String label;
+  final String walletName;
 
-  const WmWalletPlatform(this.label);
+  const WmWalletPlatform(this.walletName);
+
+  String get label => 'Add to $walletName';
 }
 
 // Colours are hardcoded on purpose, Apple and Google decide how this looks

@@ -7,6 +7,7 @@ import '../../domain/models.dart';
 import '../../state/account_controller.dart';
 import '../../state/app_settings.dart';
 import '../activity/activity_row.dart';
+import '../card/wallet_platform.dart';
 import '../home/load_error.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -32,12 +33,12 @@ class DashboardScreen extends StatelessWidget {
       child: switch (controller.status) {
         LoadStatus.loading => const _DashboardSkeleton(),
         LoadStatus.error => LoadError(onRetry: controller.load),
-        LoadStatus.ready => _content(controller),
+        LoadStatus.ready => _content(context, controller),
       },
     );
   }
 
-  Widget _content(AccountController controller) {
+  Widget _content(BuildContext context, AccountController controller) {
     final account = controller.account!;
     final now = DateTime.now();
     final recent = account.activity.take(_recentCount);
@@ -64,7 +65,10 @@ class DashboardScreen extends StatelessWidget {
             name: account.card.name,
             lastFour: account.card.lastFour,
             status: controller.cardInWallet
-                ? const WmStatusChip('In wallet', tone: WmTone.success)
+                ? WmStatusChip(
+                    'In ${walletPlatformOf(context).walletName}',
+                    tone: WmTone.success,
+                  )
                 : const WmStatusChip('Not in wallet'),
             onTap: onManageCard,
           ),

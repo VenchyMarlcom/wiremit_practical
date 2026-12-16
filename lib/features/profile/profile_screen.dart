@@ -43,9 +43,19 @@ class ProfileScreen extends StatelessWidget {
               trailing: Switch(
                 value: debug.failDashboard,
                 onChanged: (value) {
-                  debug.failDashboard = value;
+                  debug.setFailDashboard(value);
                   context.read<AccountController>().load();
                 },
+              ),
+            ),
+          ),
+          MergeSemantics(
+            child: WmListRow(
+              title: 'Make the card not eligible',
+              subtitle: 'Adding it to a wallet will fail',
+              trailing: Switch(
+                value: debug.cardNotEligible,
+                onChanged: debug.setCardNotEligible,
               ),
             ),
           ),

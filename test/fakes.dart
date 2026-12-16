@@ -1,3 +1,4 @@
+import 'package:wiremit_practical/core/device_auth.dart';
 import 'package:wiremit_practical/domain/account_repository.dart';
 import 'package:wiremit_practical/domain/models.dart';
 
@@ -18,6 +19,7 @@ class FakeAccountRepository implements AccountRepository {
       card: const PaymentCard(
         name: 'Wiremit Visa',
         network: 'VISA',
+        number: '4000 0000 0000 4417',
         lastFour: '4417',
         expiry: '08/29',
       ),
@@ -32,4 +34,11 @@ class FakeAccountRepository implements AccountRepository {
       ],
     );
   }
+}
+
+class FakeDeviceAuth implements DeviceAuth {
+  const FakeDeviceAuth();
+
+  @override
+  Future<bool> confirm(String reason) async => true;
 }
