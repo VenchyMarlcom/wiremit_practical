@@ -30,5 +30,9 @@
 - Claude generated the wallet flow code and i reviewed and approved
 - Claude generated the test code
 
+### 2026-12-16: Identity flow
+- Claude wrote the identity flow
+- The camera is a placeholder. No photo is taken or stored.
+
 
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../activity/activity_screen.dart';
 import '../card/card_screen.dart';
 import '../dashboard/dashboard_screen.dart';
+import '../identity/identity_screen.dart';
 import '../profile/profile_screen.dart';
 
 /// The bottom tabs.
@@ -30,6 +31,9 @@ class _HomeShellState extends State<HomeShell> {
         children: [
           DashboardScreen(
             onManageCard: () => _open(_cardsTab),
+            onVerifyIdentity: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const IdentityScreen()),
+            ),
             onSeeAllActivity: () => _open(_activityTab),
           ),
           const CardScreen(),

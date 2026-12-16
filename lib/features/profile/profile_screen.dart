@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../../domain/models.dart';
 import '../../state/account_controller.dart';
 import '../../state/app_settings.dart';
 import '../../state/debug_options.dart';
+import '../../state/liveness_controller.dart';
 import '../gallery/gallery_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -57,6 +59,27 @@ class ProfileScreen extends StatelessWidget {
                 value: debug.cardNotEligible,
                 onChanged: debug.setCardNotEligible,
               ),
+            ),
+          ),
+          const SizedBox(height: WmSpacing.sm),
+          const Text('Liveness check result', style: WmText.body),
+          const SizedBox(height: WmSpacing.sm),
+          WmSegmentedControl<LivenessResult>(
+            segments: const {
+              LivenessResult.pass: 'Pass',
+              LivenessResult.fail: 'Fail',
+              LivenessResult.timeout: 'Time out',
+            },
+            selected: debug.livenessResult,
+            onChanged: debug.setLivenessResult,
+          ),
+          const SizedBox(height: WmSpacing.sm),
+          WmListRow(
+            title: 'Approve my identity',
+            subtitle: 'Shows the verified status on Home',
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.read<AccountController>().setIdentity(
+              IdentityStatus.verified,
             ),
           ),
           WmListRow(
